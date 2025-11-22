@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Social</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR (hidden by default) -->
+    <nav id="navbar" class="hidden glass-nav">
+        <h3 id="welcome-text">Welcome User</h3>
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="toggleTheme()">🌗</button>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- LANDING PAGE (default visible) -->
+    <section id="landing-page" class="section fade-in">
+        <h1 class="app-title neon-text">Mini Social App</h1>
+        <p class="tagline"></p>
+
+        <div class="landing-buttons">
+            <button class="btn-primary" onclick="showLogin()">Login</button>
+            <button class="btn-outline" onclick="showSignup()">Create Account</button>
+        </div>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="login-section" class="section hidden fade-in auth-box">
+        <h2 class="auth-title">Login</h2>
+        <form id="login-form">
+            <input id="login-email" type="email" placeholder="Email" required>
+            <input id="login-password" type="password" placeholder="Password" required>
+            <button class="btn-primary" type="submit">Login</button>
+        </form>
+    </section>
+
+    <!-- SIGNUP PAGE -->
+    <section id="signup-section" class="section hidden fade-in auth-box">
+        <h2 class="auth-title">Sign Up</h2>
+        <form id="signup-form">
+            <input id="signup-name" type="text" placeholder="Full Name" required>
+            <input id="signup-email" type="email" placeholder="Email" required>
+            <input id="signup-password" type="password" placeholder="Password" required>
+            <button class="btn-primary" type="submit">Create Account</button>
+        </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section hidden fade-in">
+
+        <div class="top-controls">
+            <input id="search-bar" type="text" placeholder="Search posts..." onkeyup="searchPosts()">
+            <select id="sort-select" onchange="sortPosts()">
+                <option value="latest">Latest</option>
+                <option value="oldest">Oldest</option>
+                <option value="liked">Most Liked</option>
+            </select>
+        </div>
+
+        <div id="feed"></div>
+
+        <!-- floating post button -->
+        <button id="post-btn" class="floating-btn pulse hidden" onclick="openCreateModal()">+</button>
+    </section>
+
+    <!-- CREATE POST MODAL -->
+    <div id="create-modal" class="modal hidden">
+        <div class="modal-content slide-up">
+            <h3 class="modal-title">Create Post</h3>
+            <textarea id="post-text" placeholder="What's on your mind?"></textarea>
+            <input id="post-image-url" type="text" placeholder="Image URL (optional)">
+            <button class="btn-primary" onclick="createPost()">Post</button>
+            <button class="btn-outline" onclick="closeCreateModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
